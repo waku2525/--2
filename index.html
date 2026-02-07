@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>てのひら・収益適性診断</title>
+    <style>
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #fffaf5; color: #5a5a5a; margin: 0; padding: 20px; line-height: 1.8; }
+        .container { max-width: 500px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 20px; box-shadow: 0 10px 25px rgba(212, 163, 115, 0.15); border: 1px solid #f0e4d7; }
+        h1 { font-size: 1.3rem; color: #d4a373; text-align: center; margin-bottom: 25px; border-bottom: 2px solid #f0e4d7; padding-bottom: 15px; }
+        .question { display: none; }
+        .question.active { display: block; animation: fadeIn 0.5s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        button { width: 100%; padding: 18px; margin-bottom: 12px; border: 1px solid #d4a373; background: #fff; color: #d4a373; border-radius: 50px; cursor: pointer; font-size: 1rem; transition: 0.3s; }
+        button:hover { background: #d4a373; color: #fff; }
+        .result { display: none; text-align: center; }
+        .result h2 { color: #d4a373; font-size: 1.4rem; }
+        .result-text { margin: 20px 0; text-align: left; background: #fffaf0; padding: 20px; border-radius: 15px; border-left: 5px solid #d4a373; font-size: 0.95rem; }
+        .final-btn { display: block; width: 100%; padding: 18px; margin-top: 15px; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 1rem; transition: 0.3s; text-align: center; }
+        .intro-btn { background-color: #f39800; color: white; } /* 紹介リンク用 */
+        .salon-btn { background-color: #d4a373; color: white; margin-top: 20px; font-size: 1.1rem; } /* サロン用 */
+        .copy-text { font-size: 0.8rem; color: #888; margin-top: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>てのひら・収益適性診断</h1>
+
+    <div class="question active" id="q1">
+        <p><strong>Q1：現在のあなたの状況に一番近いものは？</strong></p>
+        <button onclick="next(1, 'kaigo')">介護中で家から離れられない</button>
+        <button onclick="next(1, 'toubyou')">闘病中で体調に波がある</button>
+        <button onclick="next(1, 'pro')">介護・対人援助職で収入を増やしたい</button>
+    </div>
+
+    <div class="question" id="q2">
+        <p><strong>Q2：得意なこと、または苦にならないことは？</strong></p>
+        <button onclick="next(2, 'write')">文章を書く、SNSで発信する</button>
+        <button onclick="next(2, 'simple')">コツコツした単純作業</button>
+        <button onclick="next(2, 'talk')">人と話す、誰かに教える</button>
+    </div>
+
+    <div class="question" id="q3">
+        <p><strong>Q3：まずは、どのくらいの収益を目指したい？</strong></p>
+        <button onclick="showResult()">月数千円〜1万円（お小遣い）</button>
+        <button onclick="showResult()">月3万円以上（生活の足し）</button>
+        <button onclick="showResult()">月10万円以上（自立した収入）</button>
+    </div>
+
+    <div class="result" id="result">
+        <h2>あなたへのメッセージ</h2>
+        <div class="result-text" id="resultText"></div>
+        
+        <p style="font-weight:bold; color:#f39800;">【STEP1】まずはここからスタート！</p>
+        <div id="introLinkArea"></div>
+
+        <p style="font-weight:bold; color:#d4a373; margin-top:30px;">【STEP2】さらに加速させたい方へ</p>
+        <a href="https://e8yze.hp.peraichi.com" class="final-btn salon-btn">収益スピード化裏技は<br>てのひらサロンで</a>
+    </div>
+</div>
+
+<script>
+    let status = '';
+    let talent = '';
+
+    function next(current, val) {
+        if (current === 1) status = val;
+        if (current === 2) talent = val;
+        document.getElementById('q' + current).classList.remove('active');
+        document.getElementById('q' + (current + 1)).classList.add('active');
+    }
+
+    function showResult() {
+        document.getElementById('q3').classList.remove('active');
+        const resultArea = document.getElementById('result');
+        const textDiv = document.getElementById('resultText');
+        const linkArea = document.getElementById('introLinkArea');
+        resultArea.style.display = 'block';
+
+        let message = "";
+        let linkHtml = "";
+
+        // 状況別メッセージの生成
+        if (status === 'kaigo') {
+            message = "<strong>介護で動けないあなたへ。</strong><br>家の中から一歩も出ずに、スマホ一つで「自由なお金」を作ることが可能です。まずはこの方法を試してみてください。";
+        } else if (status === 'toubyou') {
+            message = "<strong>闘病中のあなたへ。</strong><br>体調が良い時だけで大丈夫。ノルマのない、自分のペースでできる収益の得方があります。";
+        } else {
+            message = "<strong>対人援助職のあなたへ。</strong><br>日々誰かのために働くあなたの知識や経験は、実は大きな価値になります。今の仕事にプラスできる副収入を作りましょう。";
+        }
+
+        // 適性別紹介リンクの生成
+        if (talent === 'write') {
+            linkHtml = `<a href="https://t.afi-b.com/visit.php?a=l44x-d221112R&p=1972240J" class="final-btn intro-btn" target="_blank">アフィリエイトで収益化に挑戦</a>`;
+        } else {
+            linkHtml = `
+                <a href="https://pc.moppy.jp/entry/invite.php?invite=hrbqA107" class="final-btn intro-btn" target="_blank">隙間時間にポイ活（モッピー）</a>
+                <p class="copy-text">紹介コード：hrbqA107</p>
+            `;
+        }
+
+        textDiv.innerHTML = message;
+        linkArea.innerHTML = linkHtml;
+    }
+</script>
+
+</body>
+</html>
